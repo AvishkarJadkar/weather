@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Weather App</h1>
+
+        <form method="POST">
+
+            <input type="text" name="city" placeholder="Enter city" required>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        {% if weather %}
+
+        {% if weather.error %}
+
+        <p>{{ weather.error }}</p>
+
+        {% else %}
+
+        <h2>{{ weather.city }}</h2>
+
+        <p>{{ weather.temp }} °C</p>
+
+        <p>{{ weather.desc }}</p>
+
+        {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
